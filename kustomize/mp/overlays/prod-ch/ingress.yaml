@@ -1,0 +1,36 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: metrics-processor
+  labels:
+    app.kubernetes.io/name: metrics-processor
+    app.kubernetes.io/component: convertor-reporter
+  annotations:
+    # WAF front door: the host resolves to the WAF ELB, which has no port 80,
+    # so the certificate has to renew over DNS-01.
+    cert-manager.io/cluster-issuer: otc-dns01
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
+    cert-manager.io/private-key-encoding: PKCS8
+    cert-manager.io/private-key-rotation-policy: Always
+    # Origin lockdown: only the WAF and the cluster egress may reach
+    # ingress-nginx directly.
+    # allowlist: prod_waf_origin
+    nginx.ingress.kubernetes.io/whitelist-source-range: "192.168.244.0/24,80.158.51.123/32,80.158.47.49/32"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - metrics-ch.eco.tsi-dev.otc-service.com
+      secretName: metrics-processor-ch-tls
+  rules:
+    - host: metrics-ch.eco.tsi-dev.otc-service.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: metrics-processor
+                port:
+                  number: 80

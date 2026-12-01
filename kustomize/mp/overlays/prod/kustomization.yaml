@@ -6,6 +6,7 @@ namespace: status-dashboard
 resources:
   - ../../base
   - secret.yaml
+  - ingress.yaml
 
 images:
   - name: metrics-processor
