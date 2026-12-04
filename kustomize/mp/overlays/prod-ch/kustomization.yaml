@@ -6,6 +6,7 @@ namespace: status-dashboard-ch-prod
 resources:
   - ../../base
   - secret.yaml
+  - ingress.yaml
 
 images:
   - name: metrics-processor
