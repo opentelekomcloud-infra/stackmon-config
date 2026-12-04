@@ -14,7 +14,10 @@ metadata:
     cert-manager.io/private-key-encoding: PKCS8
     cert-manager.io/private-key-rotation-policy: Always
     # Origin lockdown: only the WAF and the cluster egress may reach
-    # ingress-nginx directly.
+    # ingress-nginx directly. The only consumer is Grafana, which uses the
+    # public WAF hostname; add prod_waf_origin_internal if an in-VPC caller
+    # ever needs the origin directly. Source: system-config
+    # kubernetes/allowlists/trusted-sources.yaml (prod_waf_origin).
     # allowlist: prod_waf_origin
     nginx.ingress.kubernetes.io/whitelist-source-range: "192.168.244.0/24,80.158.51.123/32,80.158.47.49/32"
 spec:
