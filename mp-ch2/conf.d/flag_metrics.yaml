@@ -497,7 +497,7 @@ flag_metrics:
   - name: "api_down"
     service: "network"
     template:
-      name: "api_down"
+      name: "api_down_vpc"
     environments:
       - name: "hybrid_eu-ch2"
 
