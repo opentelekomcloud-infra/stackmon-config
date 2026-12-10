@@ -285,9 +285,11 @@ elements:
       - /vpn-connection
       - /vpn-gateways/availability-zones
       - /vpn-gateways
+      - /vpn-gateways/jobs
       - /customer-gateways
       - /vpn/quotas
       - /connection-monitors
+      - /peer-configuration/supported-devices
       - /vpn-connection/tags
       - /vpn-gateways/tags
       - /customer-gateways/tags
