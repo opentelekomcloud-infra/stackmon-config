@@ -5,7 +5,15 @@ metadata:
   labels:
     app: sd3-ch-api
   annotations:
-    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    # DNS-01 through the OTC DNS webhook: Let's Encrypt validates an
+    # _acme-challenge TXT record, so issuance and renewal do not depend on
+    # TCP/80. ECDSA P-384 in PKCS8 is the certificate profile the other
+    # public services use.
+    cert-manager.io/cluster-issuer: "otc-dns01"
+    cert-manager.io/private-key-algorithm: "ECDSA"
+    cert-manager.io/private-key-size: "384"
+    cert-manager.io/private-key-encoding: "PKCS8"
+    cert-manager.io/private-key-rotation-policy: "Always"
 spec:
   ingressClassName: nginx
   rules:
